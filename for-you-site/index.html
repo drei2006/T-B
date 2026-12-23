@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: browser tab title -->
+<title>For You, My Tintinatangi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Floating hearts & petals are injected here by script.js -->
+<div id="fx" aria-hidden="true"></div>
+
+<!-- Music button (script.js hides it automatically if the music file is missing) -->
+<button id="music" type="button" aria-label="Play music" aria-pressed="false">♪</button>
+
+<main>
+
+  <!-- 1. OPENING SCREEN -->
+  <section id="scene-open" class="scene show">
+    <div id="stars" aria-hidden="true"></div>
+    <!-- EDIT: opening text and button label -->
+    <p class="script big rise" style="--i:1">For You, My Tintinatangi</p>
+    <button class="btn glow on-dark rise" style="--i:4" data-next="scene-letter">For T & B</button>
+  </section>
+
+  <!-- 2. LOVE LETTER -->
+  <section id="scene-letter" class="scene" hidden>
+    <div id="env-wrap">
+      <p class="hint">Tap the envelope</p>
+      <button id="envelope" class="envelope" type="button" aria-label="Open the envelope">
+        <span class="mini-paper"></span>
+        <span class="pocket"></span>
+        <span class="flap"></span>
+        <span class="seal">♥</span>
+      </button>
+    </div>
+    <article id="letter" class="letter" hidden>
+      <!-- The letter text is typed in from script.js (CONFIG.letter). Tap the letter to show it all at once. -->
+      <p id="typed"></p>
+      <p id="sign" class="script" hidden></p>
+    </article>
+    <button id="letter-next" class="btn" data-next="scene-flowers" hidden>More for you...</button>
+  </section>
+
+  <!-- 3. FLOWER REVEAL -->
+  <section id="scene-flowers" class="scene" hidden>
+    <svg id="bouquet" viewBox="0 0 300 360" role="img" aria-label="A bouquet of flowers blooming"></svg>
+    <!-- EDIT: flower message -->
+    <p class="script big rise" style="--i:5">Flowers for the prettiest girl i've ever seen.</p>
+    <button class="btn rise" style="--i:7" data-next="scene-memories">memoir toge...</button>
+  </section>
+
+  <!-- 4. OUR MEMORIES (photos & captions are set in script.js, CONFIG.memories) -->
+  <section id="scene-memories" class="scene" hidden>
+    <h2 class="script big">Our Memories</h2>
+    <p class="sub">Every snapshot holds a piece of our best memories together..</p>
+    <div id="gallery" class="gallery"></div>
+    <button class="btn" data-next="scene-day">Our special day</button>
+  </section>
+
+  <!-- 5. OUR SPECIAL DAY -->
+  <section id="scene-day" class="scene" hidden>
+    <p class="script mid rise" style="--i:1">December</p>
+    <div class="date rise" style="--i:2"><span id="day-num">1</span></div>
+    <p class="two rise" style="--i:3">
+      <span>Your Birthday</span><i>&amp;</i><span>Our Anniversary</span>
+    </p>
+    <!-- EDIT: message about the special day -->
+    <p class="note rise" style="--i:5">Most people wait all year for one day that matters. I get two, and both of them are you. Every December 22, the world gives me a reason to celebrate the day you were born and the day you chose to love me back. I am the luckiest person alive.</p>
+    <button class="btn rise" style="--i:7" data-next="scene-final">One last thing</button>
+  </section>
+
+  <!-- 6. FINAL SURPRISE -->
+  <section id="scene-final" class="scene" hidden>
+    <!-- EDIT: final messages -->
+    <h2 class="script huge rise" style="--i:1">Happy Birthday, My Love.<br>Happy Anniversary to Us.</h2>
+    <p class="quote rise" style="--i:4">If I had to live this life all over again, I would still find you, love you, and choose you.</p>
+    <button id="replay" class="btn on-dark rise" style="--i:6" type="button">Read it again</button>
+  </section>
+
+</main>
+<script src="script.js"></script>
+</body>
+</html>
